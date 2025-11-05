@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TokoBagus - Belanja Online Mudah</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .search-bar {
+            flex: 1;
+            margin: 0 2rem;
+            position: relative;
+        }
+        .search-bar input {
+            width: 100%;
+            padding: 0.7rem 3rem 0.7rem 1rem;
+            border: none;
+            border-radius: 25px;
+            outline: none;
+        }
+        .search-bar button {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+        }
+        .nav-icons span {
+            cursor: pointer;
+            position: relative;
+        }
+        .badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff4757;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .categories {
+            display: flex;
+            gap: 1rem;
+            padding: 2rem 0;
+            overflow-x: auto;
+        }
+        .category-card {
+            min-width: 150px;
+            padding: 2rem 1rem;
+            background: white;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+        .category-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        .product-img {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+        .product-info {
+            padding: 1rem;
+        }
+        .product-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        .product-price {
+            color: #667eea;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+        .product-rating {
+            color: #ffa502;
+            margin-bottom: 0.5rem;
+        }
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #764ba2;
+        }
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+        .cart-content {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 400px;
+            height: 100%;
+            background: white;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        .cart-item-img {
+            width: 60px;
+            height: 60px;
+            background: #667eea;
+            border-radius: 5px;
+        }
+        .close-cart {
+            float: right;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .footer {
+            background: #2d3436;
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        @media (max-width: 768px) {
+            .search-bar {
+                margin: 1rem 0;
+            }
+            nav {
+                flex-direction: column;
+            }
+            .cart-content {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">🛒 TokoBagus</div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Cari produk..." id="searchInput">
+                    <button onclick="searchProducts()">Cari</button>
+                </div>
+                <div class="nav-icons">
+                    <span onclick="toggleCart()">🛒 <span class="badge" id="cartBadge">0</span></span>
+                    <span>👤 Akun</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="container">
+            <h1>Selamat datang di toko Rizky Ganteng</h1>
+            <p>Belanja mudah, harga terjangkau, kualitas terjamin!</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 style="margin-top: 2rem;">Kategori Populer</h2>
+        <div class="categories">
+            <div class="category-card" onclick="filterCategory('elektronik')">
+                <div class="category-icon">📱</div>
+                <div>Elektronik</div>
+            </div>
+            <div class="category-card" onclick="filterCategory('fashion')">
+                <div class="category-icon">👕</div>
+                <div>Fashion</div>
+            </div>
+            <div class="category-card" onclick="filterCategory('makanan')">
+                <div class="category-icon">🍔</div>
+                <div>Makanan</div>
+            </div>
+            <div class="category-card" onclick="filterCategory('rumah')">
+                <div class="category-icon">🏠</div>
+                <div>Rumah Tangga</div>
+            </div>
+            <div class="category-card" onclick="filterCategory('olahraga')">
+                <div class="category-icon">⚽</div>
+                <div>Olahraga</div>
+            </div>
+        </div>
+
+        <h2>Produk Pilihan</h2>
+        <div class="products" id="productList"></div>
+    </div>
+
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <span class="close-cart" onclick="toggleCart()">✕</span>
+            <h2>Keranjang Belanja</h2>
+            <div id="cartItems"></div>
+            <div style="margin-top: 2rem;">
+                <h3>Total: Rp <span id="cartTotal">0</span></h3>
+                <button class="btn" onclick="checkout()">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h3>TokoBagus</h3>
+                    <p>Belanja online terpercaya sejak 2024</p>
+                </div>
+                <div>
+                    <h4>Layanan</h4>
+                    <p>Bantuan<br>Pengiriman<br>Pengembalian</p>
+                </div>
+                <div>
+                    <h4>Tentang Kami</h4>
+                    <p>Tentang<br>Karir<br>Blog</p>
+                </div>
+                <div>
+                    <h4>Ikuti Kami</h4>
+                    <p>Facebook<br>Instagram<br>Twitter</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const products = [
+            {id: 1, name: 'Smartphone Premium', price: 3500000, category: 'elektronik', rating: 5, icon: '📱'},
+            {id: 2, name: 'Laptop Gaming', price: 15000000, category: 'elektronik', rating: 5, icon: '💻'},
+            {id: 3, name: 'Kaos Casual', price: 125000, category: 'fashion', rating: 4, icon: '👕'},
+            {id: 4, name: 'Sepatu Sneakers', price: 550000, category: 'fashion', rating: 5, icon: '👟'},
+            {id: 5, name: 'Makanan Ringan Box', price: 75000, category: 'makanan', rating: 4, icon: '🍿'},
+            {id: 6, name: 'Peralatan Dapur Set', price: 350000, category: 'rumah', rating: 5, icon: '🍳'},
+            {id: 7, name: 'Bola Sepak', price: 250000, category: 'olahraga', rating: 4, icon: '⚽'},
+            {id: 8, name: 'Headphone Wireless', price: 450000, category: 'elektronik', rating: 5, icon: '🎧'},
+        ];
+
+        let cart = [];
+        let currentFilter = null;
+
+        function displayProducts(filter = null) {
+            const productList = document.getElementById('productList');
+            const filteredProducts = filter 
+                ? products.filter(p => p.category === filter)
+                : products;
+            
+            productList.innerHTML = filteredProducts.map(p => `
+                <div class="product-card">
+                    <div class="product-img">${p.icon}</div>
+                    <div class="product-info">
+                        <div class="product-title">${p.name}</div>
+                        <div class="product-rating">${'⭐'.repeat(p.rating)}</div>
+                        <div class="product-price">Rp ${p.price.toLocaleString('id-ID')}</div>
+                        <button class="btn" onclick="addToCart(${p.id})">+ Keranjang</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const existing = cart.find(item => item.id === id);
+            
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({...product, qty: 1});
+            }
+            
+            updateCart();
+            alert('Produk ditambahkan ke keranjang!');
+        }
+
+        function updateCart() {
+            document.getElementById('cartBadge').textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+            
+            const cartItems = document.getElementById('cartItems');
+            cartItems.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item-img">${item.icon}</div>
+                    <div style="flex: 1;">
+                        <div><strong>${item.name}</strong></div>
+                        <div>Rp ${item.price.toLocaleString('id-ID')} x ${item.qty}</div>
+                        <button onclick="removeFromCart(${item.id})" style="color: red; border: none; background: none; cursor: pointer;">Hapus</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            document.getElementById('cartTotal').textContent = total.toLocaleString('id-ID');
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCart();
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            modal.style.display = modal.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function filterCategory(category) {
+            currentFilter = category;
+            displayProducts(category);
+        }
+
+        function searchProducts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = products.filter(p => p.name.toLowerCase().includes(query));
+            
+            const productList = document.getElementById('productList');
+            productList.innerHTML = filtered.map(p => `
+                <div class="product-card">
+                    <div class="product-img">${p.icon}</div>
+                    <div class="product-info">
+                        <div class="product-title">${p.name}</div>
+                        <div class="product-rating">${'⭐'.repeat(p.rating)}</div>
+                        <div class="product-price">Rp ${p.price.toLocaleString('id-ID')}</div>
+                        <button class="btn" onclick="addToCart(${p.id})">+ Keranjang</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Keranjang masih kosong!');
+                return;
+            }
+            alert('Terima kasih! Pesanan Anda akan diproses.');
+            cart = [];
+            updateCart();
+            toggleCart();
+        }
+
+        displayProducts();
+    </script>
+</body>
+</html>
